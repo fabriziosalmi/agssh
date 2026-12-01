@@ -386,6 +386,7 @@ def build():
     <li><a href="sbom.spdx.json">SBOM</a></li>
     <li><a href="{repo}">Source</a></li>
     <li><a href="{repo}/blob/main/LICENSE">Apache-2.0</a></li>
+    <li><a href="https://fabriziosalmi.github.io/privacy">Privacy</a></li>
   </ul>
 </div></footer>
 </body>
