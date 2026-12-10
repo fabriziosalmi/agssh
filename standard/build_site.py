@@ -29,6 +29,11 @@ _root = os.path.join(_here, "..")
 _site = os.path.join(_root, "site")
 
 REPO = "https://github.com/fabriziosalmi/agssh"
+LINKEDIN = "https://www.linkedin.com/in/fabriziosalmi"
+# The address for privacy requests, from the environment (the repository variable
+# SITE_CONTACT_EMAIL in publish-standard.yml), so that it is not written in the source.
+# Without it the notice sends readers to LinkedIn.
+EMAIL_ENV = "AGSSH_SITE_EMAIL"
 
 
 def version():
@@ -130,6 +135,7 @@ header.hero { background:var(--hero); color:var(--hero-text); padding:56px 0 44p
 .hero .meta li { white-space:nowrap; }
 .hero .meta b { color:#fff; font-weight:600; }
 .hero .meta a { color:var(--hero-link); }
+.hero .tag a { color:var(--hero-link); }
 
 /* prose */
 main.wrap { padding-top:48px; padding-bottom:16px; }
@@ -269,6 +275,206 @@ PENDING_JSON = ('{\n  "status": "pending",\n  "note": "This %s is produced by th
                 'replaces this placeholder after the first workflow run."\n}\n')
 
 
+PRIVACY = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What agssh.dev does with your data: no cookies, no scripts, nothing stored on your device.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060a14" media="(prefers-color-scheme: dark)">
+<title>Privacy notice: agssh.dev</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/agssh-std.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the notice</a>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">agssh.dev</p>
+  <h1>Privacy notice</h1>
+  <p class="tag">What this site does with your data, written for this site only.
+  <a href="#it" hreflang="it" lang="it">Versione italiana</a>.</p>
+</div></header>
+
+<main id="main" class="wrap">
+<div class="prose">
+<h2 id="en">English</h2>
+<p>Last updated: 10 December 2026.</p>
+
+<h3>In short</h3>
+<p>No cookies, no scripts, no analytics, and nothing loaded from other websites. The only data
+processed is what the providers that deliver the site need to deliver it.</p>
+
+<h3>Data controller</h3>
+<p>The data controller is Fabrizio Salmi, Genoa, Italy. agssh.dev is the website of AGSSH-STD-001
+and of the open-source <code>agssh</code> runner, a personal, non-commercial project. {contact_en}</p>
+
+<h3>What data is processed, and why</h3>
+<ul>
+  <li><strong>When you open a page.</strong> Cloudflare, which stands in front of the site, receives
+  your IP address and the technical data of the request (browser, page asked for) to deliver the
+  page over HTTPS, add its security headers and protect it from abuse, and passes the request on to
+  GitHub, which hosts the pages. Legal basis: legitimate interest (Art. 6(1)(f) GDPR). I do not
+  receive these data.</li>
+  <li><strong>When a page fails to load.</strong> Cloudflare asks your browser to report network
+  errors for this site (Network Error Logging). If a load fails, your browser may send Cloudflare a
+  report with the address of the page, the kind of error and your IP address. Successful loads are
+  not reported. Same legal basis.</li>
+  <li><strong>When you write to me.</strong> If you write by e-mail, I process your address, your
+  name and what you write, to answer you. Legal basis: legitimate interest in answering
+  (Art. 6(1)(f) GDPR).</li>
+</ul>
+<p>No profiling and no automated decisions are made about you.</p>
+
+<h3>Cookies and your device</h3>
+<p>This site sets no cookies, runs no scripts and stores nothing on your device, so no consent banner
+is needed. If Cloudflare has to check that a request comes from a person and not from a bot, it can
+set a short-lived security cookie; that cookie is strictly necessary and is not used to recognise
+you.</p>
+
+<h3>The files on this site</h3>
+<p>The standard (PDF), the conformance record and the SBOM are static files about the site and its
+software. They contain no data about visitors.</p>
+
+<h3>The agssh program</h3>
+<p>The program runs on your computer or in your pipeline and sends nothing to me. It contacts only
+the surfaces you ask it to check, and the DNS it needs to check them.</p>
+
+<h3>Who receives the data, and transfers</h3>
+<ul>
+  <li><strong>Cloudflare, Inc.</strong> (USA): delivery and protection of the site, and the error
+  reports above, at every visit.</li>
+  <li><strong>GitHub, Inc.</strong> (USA): hosting of the pages.</li>
+  <li><strong>Google</strong>: the provider of my mailbox, only if you write to me.</li>
+</ul>
+<p>These transfers to the United States rely on the EU-US Data Privacy Framework and on the
+providers' standard contractual clauses. There are no other recipients.</p>
+
+<h3>How long</h3>
+<p>I keep no data about your visits; Cloudflare and GitHub keep their technical logs for as long as
+their own policies provide. I keep e-mails for as long as needed to answer, and delete them within 24
+months of the last exchange.</p>
+
+<h3>Your rights</h3>
+<p>You can ask for access to your data, their correction or deletion, the restriction of their
+processing, or object to it, and you can ask for a copy to take elsewhere (Arts. 15 to 22 GDPR).
+{rights_en} You can also lodge a complaint with the Italian supervisory authority, the
+<a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
+
+<h3>Changes</h3>
+<p>If what the site does changes, this notice changes with it, and so does the date.</p>
+
+<h2 id="it" lang="it">Italiano</h2>
+<div lang="it">
+<p>Ultimo aggiornamento: 10 dicembre 2026.</p>
+
+<h3>In breve</h3>
+<p>Nessun cookie, nessuno script, nessuna analytics, e niente caricato da altri siti. Gli unici dati
+trattati sono quelli che servono ai fornitori che consegnano il sito.</p>
+
+<h3>Titolare del trattamento</h3>
+<p>Il titolare del trattamento è Fabrizio Salmi, Genova. agssh.dev è il sito di AGSSH-STD-001 e del
+programma open source <code>agssh</code>, un progetto personale e non commerciale. {contact_it}</p>
+
+<h3>Quali dati sono trattati, e perché</h3>
+<ul>
+  <li><strong>Quando apri una pagina.</strong> Cloudflare, che sta davanti al sito, riceve il tuo
+  indirizzo IP e i dati tecnici della richiesta (browser, pagina chiesta) per consegnarti la pagina
+  in HTTPS, aggiungere le sue intestazioni di sicurezza e proteggerla dagli abusi, e passa la
+  richiesta a GitHub, che ospita le pagine. Base giuridica: legittimo interesse (art. 6, par. 1,
+  lett. f GDPR). Io questi dati non li ricevo.</li>
+  <li><strong>Quando una pagina non si carica.</strong> Cloudflare chiede al tuo browser di
+  segnalare gli errori di rete di questo sito (Network Error Logging). Se un caricamento fallisce, il
+  browser può inviare a Cloudflare un rapporto con l'indirizzo della pagina, il tipo di errore e il
+  tuo indirizzo IP. I caricamenti riusciti non vengono segnalati. Stessa base giuridica.</li>
+  <li><strong>Quando mi scrivi.</strong> Se mi scrivi per e-mail, tratto il tuo indirizzo, il tuo
+  nome e quello che scrivi, per risponderti. Base giuridica: legittimo interesse a rispondere
+  (art. 6, par. 1, lett. f GDPR).</li>
+</ul>
+<p>Non faccio profilazione né prendo decisioni automatizzate che ti riguardano.</p>
+
+<h3>Cookie e il tuo dispositivo</h3>
+<p>Questo sito non imposta cookie, non esegue script e non salva nulla sul tuo dispositivo, quindi non
+serve un banner di consenso. Se Cloudflare deve verificare che una richiesta venga da una persona e
+non da un bot, può impostare un cookie di sicurezza di breve durata; quel cookie è strettamente
+necessario e non serve a riconoscerti.</p>
+
+<h3>I file di questo sito</h3>
+<p>Lo standard (PDF), il registro di conformità e la SBOM sono file statici sul sito e sul suo
+software. Non contengono dati sui visitatori.</p>
+
+<h3>Il programma agssh</h3>
+<p>Il programma gira sul tuo computer o nella tua pipeline e non manda nulla a me. Contatta solo le
+superfici che gli chiedi di controllare, e i DNS che servono a controllarle.</p>
+
+<h3>Chi riceve i dati, e trasferimenti</h3>
+<ul>
+  <li><strong>Cloudflare, Inc.</strong> (USA): consegna e protezione del sito, e i rapporti di errore
+  descritti sopra, a ogni visita.</li>
+  <li><strong>GitHub, Inc.</strong> (USA): hosting delle pagine.</li>
+  <li><strong>Google</strong>: il fornitore della mia casella di posta, solo se mi scrivi.</li>
+</ul>
+<p>Questi trasferimenti verso gli Stati Uniti si basano sul Data Privacy Framework UE-USA e sulle
+clausole contrattuali standard dei fornitori. Non ci sono altri destinatari.</p>
+
+<h3>Per quanto tempo</h3>
+<p>Non conservo dati sulle tue visite; Cloudflare e GitHub conservano i loro log tecnici per il tempo
+previsto dalle loro informative. Conservo le e-mail per il tempo necessario a rispondere, e le cancello
+entro 24 mesi dall'ultimo scambio.</p>
+
+<h3>I tuoi diritti</h3>
+<p>Puoi chiedere l'accesso ai tuoi dati, la rettifica o la cancellazione, la limitazione del
+trattamento, opporti al trattamento, e chiederne una copia da portare altrove (artt. 15-22 GDPR).
+{rights_it} Puoi anche proporre reclamo al
+<a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
+
+<h3>Modifiche</h3>
+<p>Se cambia quello che il sito fa, cambia anche questa informativa, e con lei la data.</p>
+</div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <ul>
+    <li><a href="/">AGSSH-STD-001</a></li>
+    <li><a href="{repo}">Source</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def contact():
+    """The address for privacy requests, or "" when none is configured."""
+    email = os.environ.get(EMAIL_ENV, "").strip()
+    if email and not re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+", email):
+        raise SystemExit("build_site: %s is not an e-mail address" % EMAIL_ENV)
+    return email
+
+
+def privacy_page():
+    email = contact()
+    if email:
+        link = '<a href="mailto:%s">%s</a>' % (esc(email), esc(email))
+        words = dict(
+            contact_en="You can write to me at %s." % link,
+            contact_it="Puoi scrivermi a %s." % link,
+            rights_en="To use them, write to the address above.",
+            rights_it="Per esercitarli, scrivi all'indirizzo qui sopra.",
+        )
+    else:
+        link = '<a href="%s">LinkedIn</a>' % LINKEDIN
+        words = dict(
+            contact_en="You can reach me on %s." % link,
+            contact_it="Puoi contattarmi su %s." % link,
+            rights_en="To use them, write to me on LinkedIn.",
+            rights_it="Per esercitarli, scrivimi su LinkedIn.",
+        )
+    return PRIVACY.format(repo=REPO, **words)
+
+
 def rules_section(fams, n_rules):
     out = ['<h2 id="rules">The %d rules</h2>' % n_rules,
            '<p class="prose">The rules fall into %d families, with three cumulative profiles '
@@ -386,7 +592,7 @@ def build():
     <li><a href="sbom.spdx.json">SBOM</a></li>
     <li><a href="{repo}">Source</a></li>
     <li><a href="{repo}/blob/main/LICENSE">Apache-2.0</a></li>
-    <li><a href="https://fabriziosalmi.github.io/privacy">Privacy</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
   </ul>
 </div></footer>
 </body>
@@ -397,6 +603,9 @@ def build():
     os.makedirs(_site, exist_ok=True)
     with open(os.path.join(_site, "index.html"), "w") as f:
         f.write(doc)
+    os.makedirs(os.path.join(_site, "privacy"), exist_ok=True)
+    with open(os.path.join(_site, "privacy", "index.html"), "w") as f:
+        f.write(privacy_page())
     with open(os.path.join(_site, "agssh-std.css"), "w") as f:
         f.write(CSS)
     # Same-origin favicon (no /favicon.ico 404; CSP img-src 'self' allows it).
@@ -426,7 +635,7 @@ def build():
     # rights under Article 4 of EU Directive 2019/790. That default is served ONLY while
     # the origin has no robots.txt of its own: publishing one here silently replaced the
     # notice with four lines (measured). The sitemap is declared in Search Console instead.
-    pagine = ["", PDF_NAME] if os.path.exists(os.path.join(_site, PDF_NAME)) else [""]
+    pagine = ["", "privacy/"] + ([PDF_NAME] if os.path.exists(os.path.join(_site, PDF_NAME)) else [])
     loc = "\n".join('  <url><loc>https://agssh.dev/%s</loc></url>' % x for x in pagine)
     with open(os.path.join(_site, "sitemap.xml"), "w") as f:
         # The sitemap namespace is an IDENTIFIER, not a link: sitemaps.org defines it as
@@ -440,7 +649,7 @@ def build():
     # A CNAME so GitHub Pages serves the apex domain.
     with open(os.path.join(_site, "CNAME"), "w") as f:
         f.write("agssh.dev\n")
-    print("site: %d rules, %d families -> %s (index.html, agssh-std.css, %s, CNAME)"
+    print("site: %d rules, %d families -> %s (index.html, privacy/, agssh-std.css, %s, CNAME)"
           % (n_rules, n_fam, os.path.relpath(_site, _here), PDF_NAME))
 
 
