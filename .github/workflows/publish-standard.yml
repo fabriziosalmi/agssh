@@ -57,6 +57,9 @@ jobs:
       # content changes; the site is deterministic, so it stays accurate) and never
       # 404s. No second upload, so no artifact-name conflict.
       - name: Build the CSP-clean site
+        env:
+          # The address the privacy notice gives for requests; never written in the source.
+          AGSSH_SITE_EMAIL: ${{ vars.SITE_CONTACT_EMAIL }}
         run: python3 standard/build_site.py
       - name: Wait for agssh.dev to be reachable
         run: |
