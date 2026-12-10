@@ -457,7 +457,11 @@ def contact():
 def privacy_page():
     email = contact()
     if email:
-        link = '<a href="mailto:%s">%s</a>' % (esc(email), esc(email))
+        # Cloudflare's Email Address Obfuscation would replace the address with
+        # "[email protected]" and inject a decode script, which this site's CSP blocks:
+        # readers would see no address at all. These comments exclude it (measured live
+        # on 2026-12-10; see Cloudflare's "Prevent Cloudflare from obfuscating email").
+        link = '<!--email_off--><a href="mailto:%s">%s</a><!--/email_off-->' % (esc(email), esc(email))
         words = dict(
             contact_en="You can write to me at %s." % link,
             contact_it="Puoi scrivermi a %s." % link,
