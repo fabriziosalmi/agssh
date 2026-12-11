@@ -653,6 +653,13 @@ def build():
     # A CNAME so GitHub Pages serves the apex domain.
     with open(os.path.join(_site, "CNAME"), "w") as f:
         f.write("agssh.dev\n")
+    # Search Console ownership proof for the URL-prefix property https://agssh.dev/.
+    # Google checks it again from time to time: removing this file drops the
+    # verification. A static same-origin text file, no script, nothing fetched by
+    # the browser, so no AG rule changes. Byte-identical to the file Google issued.
+    gsc = "googleb5b096dafc74dba5.html"
+    with open(os.path.join(_site, gsc), "w") as f:
+        f.write("google-site-verification: %s" % gsc)
     print("site: %d rules, %d families -> %s (index.html, privacy/, agssh-std.css, %s, CNAME)"
           % (n_rules, n_fam, os.path.relpath(_site, _here), PDF_NAME))
 
