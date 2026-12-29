@@ -44,12 +44,33 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
         with: { go-version-file: go.mod }
 
-      - name: Tools — agssh, cosign, syft (pinned by version)
+      # syft, gitleaks and osv-scanner come from their release assets, each
+      # checked against a SHA-256 written here, so a changed asset fails the run
+      # instead of running. gitleaks and osv-scanner let AG-SUP-04 (secrets in the
+      # shipped output) and AG-SUP-06 (known-vulnerable dependencies) be judged
+      # instead of staying INCONCLUSIVE.
+      - name: Tools — agssh, cosign, syft, gitleaks, osv-scanner (pinned by version and digest)
         run: |
           go build -o /usr/local/bin/agssh ./cmd/agssh
           go install github.com/sigstore/cosign/v2/cmd/cosign@v2.4.1
-          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin v1.18.1
           echo "$HOME/go/bin" >> "$GITHUB_PATH"
+          fetch() { # url sha256 out
+            curl -sSfL -o "$3" "$1"
+            echo "$2  $3" | sha256sum -c -
+          }
+          cd "$RUNNER_TEMP"
+          fetch https://github.com/anchore/syft/releases/download/v1.18.1/syft_1.18.1_linux_amd64.tar.gz \
+                066c251652221e4d44fcc4d115ce3df33a91769da38c830a8533199db2f65aab syft.tar.gz
+          fetch https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+                551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb gitleaks.tar.gz
+          fetch https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_linux_amd64 \
+                57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f osv-scanner
+          sudo tar -xzf syft.tar.gz -C /usr/local/bin syft
+          sudo tar -xzf gitleaks.tar.gz -C /usr/local/bin gitleaks
+          sudo install -m 0755 osv-scanner /usr/local/bin/osv-scanner
+          syft version | grep -E '^Version'
+          gitleaks version
+          osv-scanner --version | head -1
 
       # Single deploy (Pages=Actions allows one artifact per run). Scan the CURRENTLY
       # live agssh.dev to derive the badge/record, bake them into the site, and
@@ -70,8 +91,16 @@ jobs:
           echo "::error::agssh.dev unreachable"; exit 1
       - name: SBOM (AG-SUP-07) + provenance input (AG-SUP-08)
         run: syft dir:. -o spdx-json > site/sbom.spdx.json
+      # -dist site: the scan judges what is deployed (site/, where the SBOM is
+      # written), not the repository root. AG-CI-05 reads the branch protection,
+      # which the GitHub API shows only to a token with Administration: read; the
+      # workflow's own token cannot have it, so the rule stays INCONCLUSIVE until
+      # the AGSSH_BRANCH_PROTECTION_TOKEN secret holds a fine-grained token with
+      # that one permission on this repository.
       - name: Scan agssh.dev at Gold/L0, signed — produce the HONEST badge + record
         id: scan
+        env:
+          GITHUB_TOKEN: ${{ secrets.AGSSH_BRANCH_PROTECTION_TOKEN }}
         run: |
           # The badge is a pure function of the record: conformant -> the metal tier,
           # non-conformant -> the grey target tier + score. It is baked into the site
@@ -80,7 +109,7 @@ jobs:
           set +e
           agssh -config standard/agssh.dev.airgap.yml \
                 -profile Gold -level L0 \
-                -repo . -workflows .github/workflows -dist . \
+                -repo . -workflows .github/workflows -dist site \
                 -author "${{ github.actor }}" -approvers standard/agssh-approvers.txt \
                 -sign -out site/conformance.json -badge site/badge.svg
           echo "code=$?" >> "$GITHUB_OUTPUT"
